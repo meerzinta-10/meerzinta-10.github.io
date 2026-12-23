@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meer Zinta’s engineering notebook. Projects and reflections on structures, systems, and design.">
+  <title>Meer Zinta | Engineering Notebook</title>
+  <link rel="stylesheet" href="notebook.css">
+  <link rel="stylesheet" href="editorial.css">
+</head>
+<body id="top">
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="shell masthead">
+    <a class="signature" href="#top">Meer Zinta<span> / Engineering portfolio</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#coursework">Coursework</a><a href="#collaboration">Teamwork &amp; presentations</a><a href="#ai">AI &amp; code</a></nav>
+  </header>
+  <main>
+    <section class="shell hero" aria-labelledby="title">
+      <div>
+        <p class="label">Aerospace engineering · Systems &amp; structures</p>
+        <h1 id="title">How I figure<br>things <em>out.</em></h1>
+        <p class="lede">My work spans spacecraft structures, steam turbine sizing, and flood-resilient housing. I use CAD, analysis, and testing to work through design decisions.</p>
+        <a class="button" href="#work">Explore selected work</a>
+      </div>
+      <figure class="hero-plate">
+        <img src="assets/mosaic.png" width="1280" height="1370" alt="MOSAIC boxed frame with cross-bracing and equipment decks">
+        <figcaption>MOSAIC <span>Rev B frame study</span></figcaption>
+      </figure>
+    </section>
+
+    <aside class="quote dark">
+      <div class="shell">
+        <blockquote>“Earlier in college, I associated confidence with already knowing what to do. My research and work experiences have now made me trust my ability to figure things out.”</blockquote>
+      </div>
+    </aside>
+
+    <section class="shell work" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected work</h2>
+      </div>
+      <div class="feature-stack">
+        <details class="project feature" id="mosaic" open>
+          <summary>
+            <img class="project-image" src="assets/mosaic.png" loading="lazy" alt="MOSAIC Rev B frame render">
+            <span class="label">Penn State capstone · Systems and structures</span>
+            <span class="project-title">MOSAIC Mars CubeSat Structures</span>
+            <span class="question">Mars CubeSat packaging and structural analysis</span>
+            <span class="feature-finding">I worked out <em>where the instruments fit and how the frame would carry their loads.</em></span>
+            <span class="feature-action">Case study</span>
+          </summary>
+          <div class="entry">
+            <p class="entry-lede">I led systems and structures for a Mars CubeSat concept that uses atmospheric measurements to help predict when optical links will be reliable.</p>
+            <h3>Equipment layout</h3>
+            <p>Drag to rotate, switch views, or isolate a bay or part. I used this layout to check where the equipment fit before carrying those coordinates into the mass and inertia analysis.</p>
+            <iframe class="layout-viewer" src="mosaic-layout.html" title="Interactive MOSAIC spacecraft packaging viewer" loading="lazy"></iframe>
+            <p><a href="mosaic-layout.html">Open the layout viewer on its own</a></p>
+            <p>I led the structures work for our Mars CubeSat capstone and coordinated with the team on where to mount the hardware. An equipment move changes both what the frame has to carry and the mass properties the attitude-control team uses. I kept the bay layout, structural load cases, and center-of-gravity and inertia calculations tied to the same equipment locations.</p>
+            <p class="source">From the structures log and preliminary design review</p>
+            <h3>What the structure had to carry</h3>
+            <p>I screened three mass cases: a 9.856 kg installed estimate, a 14.168 kg reserve-loaded case, and a 20 kg vehicle-cap case. I carried the updated bay layout through center-of-gravity and inertia estimates so the structures and attitude-control work used the same equipment placement.</p>
+            <h3>What changed after analysis</h3>
+            <dl class="tradeoff"><div><dt>Wider rails</dt><dd>1.955 kg</dd></div><div><dt>With tray support</dt><dd>2.020 kg</dd></div><div><dt>Allocation</dt><dd>2.000 kg</dd></div></dl>
+            <p>The preliminary load analysis supported wider rails and additional support under the payload tray. The table shows how much of the structural mass allowance each change used.</p>
+            <p>The modal and random-vibration screens showed how strongly the response depended on restraint, the assumed spectrum, and damping. The next verification step was to confirm those boundary conditions and analyze the integrated assembly.</p>
+            <div class="gallery"><figure><a href="assets/mosaic-bays.webp"><img src="assets/mosaic-bays.webp" loading="lazy" alt="Equipment bay layout"></a><figcaption>Equipment bay layout</figcaption></figure><figure><a href="assets/mosaic-cg.webp"><img src="assets/mosaic-cg.webp" loading="lazy" alt="Center of gravity and inertia study"></a><figcaption>Center of gravity and inertia study</figcaption></figure><figure><a href="assets/mosaic-frame-views.webp"><img src="assets/mosaic-frame-views.webp" loading="lazy" alt="Revised frame views"></a><figcaption>Revised frame views</figcaption></figure><figure><a href="assets/mosaic-fit.webp"><img src="assets/mosaic-fit.webp" loading="lazy" alt="First-pass fit study"></a><figcaption>First-pass fit study</figcaption></figure></div>
+            <a class="file" href="files/mosaic-frame.step" download>Download Rev B frame CAD · STEP</a>
+          </div>
+        </details>
+        <details class="project feature feature-photo" id="nline">
+          <summary>
+            <img class="project-image photo" src="assets/nline.jpg" loading="lazy" alt="Steam turbine equipment in the NLine workshop">
+            <span class="label">NLine Energy · Internship</span>
+            <span class="project-title">NLine Steam Turbine Scaling and Inspection</span>
+            <span class="question">How do you choose a target when none is given?</span>
+            <span class="feature-finding">I chose a <em>500 kW design target</em> by comparing customer steam demand with what the turbine could support.</span>
+            <span class="feature-action">Case study</span>
+          </summary>
+          <div class="entry">
+            <p class="entry-lede">The starting point was a 125 kW steam turbine prototype. I had to work out what size would make sense as a product.</p>
+            <h3>Choosing the target</h3>
+            <p>At NLine Energy, I used Python to screen public steam and emissions records and compared the potential sites with turbine sizing work. The two studies pointed to a 500 kW design target. On a separate inspection task, I developed a consistent way to measure blade and nozzle angles when rounded edges made the measurement sensitive to where I placed the reference line.</p>
+            <h3>Making a measurement repeatable</h3>
+            <p>I traced the profile’s camber line from its midpoints, then measured the local tangent against a shared CAD reference. I proposed using that definition for inspection.</p>
+            <p class="source">From my NLine verification presentation</p>
+            <a class="file" href="files/nline-method.txt" download>Download measurement method summary · TXT</a>
+          </div>
+        </details>
+        <details class="project feature feature-housing" id="housing">
+          <summary>
+            <img class="project-image" src="assets/amphibious.png" loading="lazy" alt="Sketch comparing the home under normal and flood conditions">
+            <span class="label">DREAM Structures Lab · Research</span>
+            <span class="project-title">Amphibious Housing and SAP2000 Modeling</span>
+            <span class="question">Flood mitigation research in Appalachia</span>
+            <span class="feature-finding">I sized the <em>flotation blocks</em> and modeled how flood loads act on the structure.</span>
+            <span class="feature-action">Case study</span>
+          </summary>
+          <div class="entry">
+            <p class="entry-lede">Our team explored amphibious housing to support recovery communities in flood-prone Appalachia.</p>
+            <p>As lead undergraduate research assistant for flood mitigation mechanisms, I worked on flotation sizing and structural models for a house designed to rise during a flood. Buoyancy blocks provide the lift, and vertical guideposts keep the house aligned. I helped translate the concept into loads and flotation calculations in SolidWorks and SAP2000.</p>
+            <p>After sizing the flotation, we still had to check how the system could be built and how it fit flood guidance and fire code. The team earned Best Undergraduate Submission at Penn State’s Built Environment Showcase.</p>
+            <p class="source">From the amphibious housing concept study</p>
+            <h3>Inside the SAP2000 work</h3>
+            <p>We modeled New Jersey and West Virginia load cases in SAP2000 and recorded the predicted deflections in the workbook.</p>
+            <div class="gallery"><figure><a href="assets/sap-2.webp"><img src="assets/sap-2.webp" loading="lazy" alt="Working load sketch"></a><figcaption>Working load sketch</figcaption></figure><figure><a href="assets/sap-3.webp"><img src="assets/sap-3.webp" loading="lazy" alt="SAP2000 model output"></a><figcaption>SAP2000 model output</figcaption></figure><figure><a href="assets/housing-structural-screen.webp"><img src="assets/housing-structural-screen.webp" loading="lazy" alt="Structural model screenshot from the housing work"></a><figcaption>Structural model screenshot from the housing work</figcaption></figure><figure><a href="assets/housing-mechanism.webp"><img src="assets/housing-mechanism.webp" loading="lazy" alt="Amphibious housing mechanism concept"></a><figcaption>Amphibious housing mechanism concept</figcaption></figure></div>
+          </div>
+        </details>
+      </div>
+      <h2 class="more-title">Research, prototypes, and design studies</h2>
+      <div class="grid">
+        <details class="project" id="booms">
+          <summary>
+            <img class="project-image" src="assets/booms.png" loading="lazy" alt="Composite boom research figure from the literature workbook">
+            <span class="label">Self-directed literature study · Deployable structures</span>
+            <span class="project-title">Deployable Composite Boom Research</span>
+            <span class="question">Literature review and passive damping prototypes</span>
+          </summary>
+          <div class="entry">
+            <p>I compared seven published studies on how composite booms unfurl and what happens at the end of deployment. The workbook puts layup, cross section, and test method side by side so I can see which results are comparable.</p>
+            <ul class="observations">
+              <li>One paper’s simulation deployed far faster than the experiment. The comparison made energy dissipation and contact friction worth investigating.</li>
+              <li>Another study found that adding a ply helped deployment but exceeded the packaging limit. A partial extra ply was the compromise, and the tip still fell short in the storage test.</li>
+              <li>A third study recorded a small twist after deployment and found that how the end was supported changed the motion.</li>
+            </ul>
+            <p>At Dhruva Space, I prototyped two passive damper concepts to reduce deployment shock and supported their evaluation with preliminary simulations. One went forward for further consideration.</p>
+            <p class="source">From the BOOMS literature matrix</p>
+            <a class="file" href="files/booms.xlsx" download>Download boom literature workbook · XLSX</a>
+          </div>
+        </details>
+        <details class="project" id="residual-stress">
+          <summary>
+            <img class="project-image" src="assets/research-6-1.webp" loading="lazy" alt="Handwritten research sketches about distortion">
+            <span class="label">Independent research</span>
+            <span class="project-title">Independent Research on Machining Distortion</span>
+            <span class="question">Residual stress, flatness, and fixturing</span>
+          </summary>
+          <div class="entry">
+            <p>I looked at why a thin machined part might warp after it comes off the fixture. My research traced three possible contributors: stresses already in the stock, clamping, and stresses that redistribute as material is removed.</p>
+            <h3>Thermal and vibratory stress relief</h3>
+            <p>My notes compare thermal, vibratory, and combined stress relief. I also looked at prevention upstream, including stabilized stock, symmetric fixtures, and machining in stages, and at how to measure residual stress separately from checking flatness.</p>
+            <h3>Fixturing, residual stress, and flatness</h3>
+            <p>I compared vacuum, modular, and part-specific fixtures. Vacuum fixturing spreads the load across a plate, but available contact area matters. I also compared hole drilling, X-ray diffraction, and ultrasonic methods for measuring stress. A flatness measurement answers a different question: how far the part has moved.</p>
+            <h3>Materials screening</h3>
+            <p>I screened more than 40 aerospace materials and shortlisted 13 across structural and shielding applications. I compared stiffness, thermal expansion, and shielding behavior alongside strength relative to weight.</p>
+            <div class="gallery"><figure><a href="assets/research-6-1.webp"><img src="assets/research-6-1.webp" loading="lazy" alt="Handwritten distortion sketches"></a><figcaption>Handwritten distortion sketches</figcaption></figure><figure><a href="assets/research-4-1.webp"><img src="assets/research-4-1.webp" loading="lazy" alt="Published stress-depth comparison reproduced in the report"></a><figcaption>Published stress-depth comparison reproduced in the report</figcaption></figure><figure><a href="assets/research-5-1.webp"><img src="assets/research-5-1.webp" loading="lazy" alt="Double-sided lapping reference diagram"></a><figcaption>Double-sided lapping reference diagram</figcaption></figure><figure><a href="assets/research-22-2.webp"><img src="assets/research-22-2.webp" loading="lazy" alt="Strength-to-weight comparison from the research file"></a><figcaption>Strength-to-weight comparison from the research file</figcaption></figure></div>
+            <p class="source">Figures and notes from my research report</p>
+          </div>
+        </details>
+        <details class="project" id="level-1-rocket">
+          <summary>
+            <img class="project-image" src="assets/rocket-altitude.webp" loading="lazy" alt="Altitude versus time from the saved OpenRocket simulation">
+            <span class="label">Model rocketry · SolidWorks and OpenRocket</span>
+            <span class="project-title">Level 1 Rocket CAD and Flight Simulation</span>
+            <span class="question">SolidWorks assembly and simulated altitude</span>
+          </summary>
+          <div class="entry">
+            <p>I modeled the nose cone, fin tabs, and shoulder in SolidWorks and used OpenRocket to see how the assembly was predicted to fly. The saved run put apogee at <strong>502 m, 9.7 seconds after launch</strong>.</p>
+            <div class="gallery"><figure><a href="assets/rocket-altitude.webp"><img src="assets/rocket-altitude.webp" loading="lazy" alt="Altitude profile plotted from the saved OpenRocket run"></a><figcaption>Altitude profile plotted from the saved OpenRocket run</figcaption></figure></div>
+          </div>
+        </details>
+        <details class="project" id="cansat">
+          <summary>
+            <img class="project-image" src="assets/cansat-flight.png" loading="lazy" alt="CanSat concept flight sequence">
+            <span class="label">MOSAIC · CanSat prototype plan</span>
+            <span class="project-title">MOSAIC CanSat Telemetry and Data Recovery</span>
+          </summary>
+          <div class="entry">
+            <p>The CanSat was designed to demonstrate a MOSAIC mission risk on a small scale: can the ground station recover a complete file if some data goes missing in flight? I drafted a plan to transmit a timestamped file in numbered blocks and have the ground station request only the ones it needed again. A checksum would verify the reconstructed file.</p>
+            <p>For the bench test, I proposed dropping one block and corrupting another. The measurements would be time to recover the file and how much data had to be resent.</p>
+            <figure><a href="assets/cansat-flight.png"><img src="assets/cansat-flight.png" loading="lazy" alt="CanSat flight sequence and data flow"></a><figcaption>Proposed flight sequence and data flow</figcaption></figure>
+          </div>
+        </details>
+        <details class="project" id="piano">
+          <summary>
+            <img class="project-image" src="assets/piano-open.webp" loading="lazy" alt="Actual SolidWorks piano assembly with lid open">
+            <span class="label">EDSGN 100 · SolidWorks</span>
+            <span class="project-title">A Grand Piano With a Drawer Under the Keys</span>
+          </summary>
+          <div class="entry">
+            <p>I’ve played piano since fifth grade. For my SolidWorks final, I modeled a grand piano and tucked a drawer beneath the keyboard. I used a loft for the frame and a cut to shape the curved front. When the imported keyboard assembly wouldn’t scale as a unit, I resized its parts individually.</p>
+            <p class="source">From the SolidWorks project files</p>
+            <p>My Notability sketches trace the design from separate frame, lid, and leg drawings to revised assembly views and a keyboard insert.</p>
+            <div class="gallery"><figure><a href="assets/piano-sketch-1.webp"><img src="assets/piano-sketch-1.webp" loading="lazy" alt="Original piano hand sketches"></a><figcaption>Original piano hand sketches</figcaption></figure><figure><a href="assets/piano-sketch-3.webp"><img src="assets/piano-sketch-3.webp" loading="lazy" alt="Revised piano sketches"></a><figcaption>Revised piano sketches</figcaption></figure></div>
+            <div class="gallery"><figure><a href="assets/piano-open.webp"><img src="assets/piano-open.webp" loading="lazy" alt="Open-lid assembly"></a><figcaption>Open-lid assembly</figcaption></figure><figure><a href="assets/piano-side.webp"><img src="assets/piano-side.webp" loading="lazy" alt="Side view of the assembly"></a><figcaption>Side view of the assembly</figcaption></figure><figure><a href="assets/piano-keys.webp"><img src="assets/piano-keys.webp" loading="lazy" alt="Keyboard subassembly"></a><figcaption>Keyboard subassembly</figcaption></figure><figure><a href="assets/piano-frame.webp"><img src="assets/piano-frame.webp" loading="lazy" alt="Frame and keyboard opening"></a><figcaption>Frame and keyboard opening</figcaption></figure><figure><a href="assets/piano-drawing.webp"><img src="assets/piano-drawing.webp" loading="lazy" alt="Dimensioned SolidWorks drawing"></a><figcaption>Dimensioned SolidWorks drawing</figcaption></figure></div>
+          </div>
+        </details>
+        <details class="project" id="lunabotics">
+          <summary>
+            <img class="project-image" src="assets/lunabotics.png" loading="lazy" alt="Nittany Lunabotics system hierarchy">
+            <span class="label">Penn State AIAA · Team project</span>
+            <span class="project-title">Nittany Lunabotics Excavation and Unloading</span>
+          </summary>
+          <div class="entry">
+            <p>Our team’s preliminary robot design uses a bucket ladder to scoop material into a hopper. The same ladder has to retract far enough to let the bed tip and unload. That clearance ties the excavation and unloading mechanisms together.</p>
+            <p class="source">From the team’s preliminary design review and system hierarchy</p>
+            <figure><a href="assets/lunabotics.png"><img src="assets/lunabotics.png" loading="lazy" alt="Team system hierarchy"></a><figcaption>Team system hierarchy</figcaption></figure>
+          </div>
+        </details>
+        <details class="project" id="nittany-notes">
+          <summary>
+            <img class="project-image" src="assets/nittany-render-03.webp" loading="lazy" alt="Final Fusion render of Nittany Notes with blue paw-shaped pads">
+            <span class="label">EDSGN 468 · Fusion 360</span>
+            <span class="project-title">Nittany Notes, a Walk-On Piano for Penn State</span>
+          </summary>
+          <div class="entry">
+            <p>What if the paw prints in a Penn State courtyard could play notes? I designed a walk-on instrument in Fusion, used lofts and guide splines for the curved shell, and modeled the paw-shaped pads as separate parts so I could study their travel with slider joints.</p>
+            <p>For the final submission, I completed the Fusion assembly and drawings, exported a pad-motion study, and placed the model in the EDI courtyard using augmented reality. The courtyard views show the proposed installation at the site.</p>
+            <div class="gallery">
+              <figure><a href="assets/nittany-render-01.webp"><img src="assets/nittany-render-01.webp" alt="Final Fusion render, three-quarter view" loading="lazy"></a><figcaption>Final Fusion render, three-quarter view</figcaption></figure>
+              <figure><a href="assets/nittany-render-02.webp"><img src="assets/nittany-render-02.webp" alt="Final front view and pad layout" loading="lazy"></a><figcaption>Final front view and pad layout</figcaption></figure>
+              <figure><a href="assets/nittany-render-04.webp"><img src="assets/nittany-render-04.webp" alt="Exterior shell artwork" loading="lazy"></a><figcaption>Exterior shell artwork</figcaption></figure>
+              <figure><a href="assets/nittany-render-05.webp"><img src="assets/nittany-render-05.webp" alt="Rear view of the finished shell" loading="lazy"></a><figcaption>Rear view of the finished shell</figcaption></figure>
+              <figure><a href="assets/nittany-ar-02.webp"><img src="assets/nittany-ar-02.webp" alt="EDI courtyard AR placement, front view" loading="lazy"></a><figcaption>EDI courtyard AR placement, front view</figcaption></figure>
+              <figure><a href="assets/nittany-ar-03.webp"><img src="assets/nittany-ar-03.webp" alt="EDI courtyard AR placement, side view" loading="lazy"></a><figcaption>EDI courtyard AR placement, side view</figcaption></figure>
+            </div>
+          </div>
+        </details>
+        <details class="project" id="bracket">
+          <summary>
+            <img class="project-image" src="assets/bracket.png" loading="lazy" alt="Fusion stress simulation of the steel mounting bracket">
+            <span class="label">EDSGN 468 · Finite element analysis</span>
+            <span class="project-title">Mounting Bracket FEA in Fusion</span>
+          </summary>
+          <div class="entry">
+            <p>I used Fusion to separate the effects of mesh size, load direction, and geometry simplifications on predicted bracket stress. Removing small finishing features barely changed peak stress. Removing the fillets at the support joint raised it by about <strong>88% from the selected baseline</strong>.</p>
+            <p class="source">From my mounting-bracket FEA report</p>
+            <a class="file" href="files/bracket-fea.pdf" download>Download bracket analysis report · PDF</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="coursework" class="shell work" aria-labelledby="coursework-title">
+      <div class="section-heading">
+        <h2 id="coursework-title">Coursework archive</h2>
+        <p>Experiments, simulations, and builds from across Penn State.</p>
+      </div>
+      <div class="grid">
+        <details class="project" id="beam">
+          <summary>
+            <img class="project-image" src="assets/beam-image10.webp" loading="lazy" alt="I Tested Beam Theory With a Yardstick">
+            <span class="label">AERSP 301 · Final project</span>
+            <span class="project-title">I Tested Beam Theory With a Yardstick</span>
+          </summary>
+          <div class="entry"><p>I clamped an aluminum yardstick to make a cantilever and loaded its tip with objects ranging from a cap to a phone. I compared the measured deflection with Euler–Bernoulli theory, a MATLAB beam model, and ANSYS. The models tracked the lighter loads more closely. For the heavier loads, I looked at whether clamp movement, thickness uncertainty, and the small-deflection assumption could explain the growing gap.</p><div class="gallery"><figure><a href="assets/beam-image1.webp"><img src="assets/beam-image1.webp" loading="lazy" alt="Cantilever test geometry"></a><figcaption>Cantilever test geometry</figcaption></figure><figure><a href="assets/beam-image4.webp"><img src="assets/beam-image4.webp" loading="lazy" alt="ANSYS deflection result"></a><figcaption>ANSYS deflection result</figcaption></figure><figure><a href="assets/beam-image10.webp"><img src="assets/beam-image10.webp" loading="lazy" alt="Measured and predicted deflection profiles"></a><figcaption>Measured and predicted deflection profiles</figcaption></figure><figure><a href="assets/beam-image11.webp"><img src="assets/beam-image11.webp" loading="lazy" alt="Tip deflection across load cases"></a><figcaption>Tip deflection across load cases</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="xfoil">
+          <summary>
+            <img class="project-image" src="assets/xfoil-1-1.webp" loading="lazy" alt="Thin-Airfoil Theory and XFOIL Compared">
+            <span class="label">AERSP 306 · Team study</span>
+            <span class="project-title">Thin-Airfoil Theory and XFOIL Compared</span>
+          </summary>
+          <div class="entry"><p>Our AERSP 306 team compared pressure, lift, and pitching moment for symmetric, conventionally cambered, and reflexed airfoils. The reflex changed the loading near the trailing edge and reduced the nose-down pitching tendency relative to the conventionally cambered profile. In a second assignment, we integrated pressure and wall shear from a supplied E387 CFD field to see how each contributed to lift and drag.</p><div class="gallery"><figure><a href="assets/xfoil-1-1.webp"><img src="assets/xfoil-1-1.webp" loading="lazy" alt="Camberline comparison"></a><figcaption>Camberline comparison</figcaption></figure><figure><a href="assets/xfoil-2-1.webp"><img src="assets/xfoil-2-1.webp" loading="lazy" alt="Thin-airfoil theory and XFOIL results"></a><figcaption>Thin-airfoil theory and XFOIL results</figcaption></figure><figure><a href="assets/e387-1-1.webp"><img src="assets/e387-1-1.webp" loading="lazy" alt="E387 surface pressure distribution"></a><figcaption>E387 surface pressure distribution</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="winglet">
+          <summary>
+            <img class="project-image" src="assets/winglet-2-1.webp" loading="lazy" alt="XFOIL versus wind-tunnel data">
+            <span class="label">AERSP 312 · XFOIL</span>
+            <span class="project-title">PSU 94-097 Winglet in XFOIL and the Wind Tunnel</span>
+          </summary>
+          <div class="entry"><p>I compared XFOIL predictions for the PSU 94-097 airfoil with published wind-tunnel data at three Reynolds numbers. The predicted lift curves followed the measurements closely in the linear range and overpredicted lift near the peak. I used pressure plots and the reported behavior of the laminar separation bubble to interpret where the curves began to disagree.</p><div class="gallery"><figure><a href="assets/winglet-2-1.webp"><img src="assets/winglet-2-1.webp" loading="lazy" alt="PSU 94-097 comparison from the CAI report"></a><figcaption>PSU 94-097 comparison from the CAI report</figcaption></figure><figure><a href="assets/winglet-2-2.webp"><img src="assets/winglet-2-2.webp" loading="lazy" alt="Additional winglet comparison"></a><figcaption>Additional winglet comparison</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="transonic">
+          <summary>
+            <img class="project-image" src="assets/transonic-image9.webp" loading="lazy" alt="Shock Formation on a NACA 2412 Airfoil">
+            <span class="label">AERSP 312 · Euler solver</span>
+            <span class="project-title">Shock Formation on a NACA 2412 Airfoil</span>
+          </summary>
+          <div class="entry"><p>I ran the supplied Euler solver at four freestream Mach numbers from 0.30 to 0.82, keeping the airfoil at zero angle of attack. Predicted drag rose sharply as shocks became more pronounced. The sampled shock properties agreed more closely with normal-shock theory at Mach 0.75 than at 0.82, where the shock was less nearly normal.</p><div class="gallery"><figure><a href="assets/transonic-image3.webp"><img src="assets/transonic-image3.webp" loading="lazy" alt="Lower Mach number flow field"></a><figcaption>Lower Mach number flow field</figcaption></figure><figure><a href="assets/transonic-image9.webp"><img src="assets/transonic-image9.webp" loading="lazy" alt="Transonic Mach contour"></a><figcaption>Transonic Mach contour</figcaption></figure><figure><a href="assets/transonic-image2.webp"><img src="assets/transonic-image2.webp" loading="lazy" alt="Predicted drag versus Mach number"></a><figcaption>Predicted drag versus Mach number</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="aero311">
+          <summary>
+            <img class="project-image" src="assets/aero311-2.webp" loading="lazy" alt="Aerodynamic forces versus angle of attack">
+            <span class="label">AERSP 311 · Coursework</span>
+            <span class="project-title">Airfoil Forces in Wind and Body Axes</span>
+          </summary>
+          <div class="entry"><p>I plotted lift and drag beside normal and axial force from −4° to 10°. The lift and normal-force curves stayed close over that range. The drag and axial-force curves pulled apart, and the plotted lift-to-drag ratio peaked near 5°.</p><div class="gallery"><figure><a href="assets/aero311-1.webp"><img src="assets/aero311-1.webp" loading="lazy" alt="Lift and normal force versus angle of attack"></a><figcaption>Lift and normal force</figcaption></figure><figure><a href="assets/aero311-2.webp"><img src="assets/aero311-2.webp" loading="lazy" alt="Drag and axial force versus angle of attack"></a><figcaption>Drag and axial force</figcaption></figure><figure><a href="assets/aero311-3.webp"><img src="assets/aero311-3.webp" loading="lazy" alt="Lift-to-drag ratio versus angle of attack"></a><figcaption>Lift-to-drag ratio</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="labs">
+          <summary>
+            <img class="project-image" src="assets/venturi-1-1.webp" loading="lazy" alt="AERSP 305W Wind Tunnel and Rotor Experiments">
+            <span class="label">AERSP 305W · Experimental aerodynamics</span>
+            <span class="project-title">AERSP 305W Wind Tunnel and Rotor Experiments</span>
+          </summary>
+          <div class="entry">
+            <h3>Venturi calibration</h3><p>I calibrated the tunnel’s pressure measurements so the test section could be used with a defensible estimate of flow speed.</p>
+            <h3>Hot-wire measurements</h3><p>The mean velocity measurements were more consistent than turbulence intensity across the test section. Temperature drift mattered when interpreting the survey.</p>
+            <h3>S805 airfoil test</h3><p>I used surface pressure integration to estimate lift and wake momentum integration to estimate drag, then compared them with NREL and XFOIL reference results.</p>
+            <h3>Toy helicopter test stand</h3><p>Our team used a multi-sensor stand to measure electrical input, rotor speed and lift across two configurations. We saw diminishing lift gains at higher input power.</p>
+            <div class="gallery">
+              <figure><a href="assets/venturi-1-1.webp"><img src="assets/venturi-1-1.webp" loading="lazy" alt="Wind tunnel calibration setup"></a><figcaption>Wind tunnel calibration setup</figcaption></figure>
+              <figure><a href="assets/venturi-3-1.webp"><img src="assets/venturi-3-1.webp" loading="lazy" alt="Venturi calibration evidence"></a><figcaption>Venturi calibration evidence</figcaption></figure>
+              <figure><a href="assets/s805-4-1.webp"><img src="assets/s805-4-1.webp" loading="lazy" alt="S805 test report figure"></a><figcaption>S805 test report figure</figcaption></figure>
+              <figure><a href="assets/s805-6-1.webp"><img src="assets/s805-6-1.webp" loading="lazy" alt="S805 measurements"></a><figcaption>S805 measurements</figcaption></figure>
+              <figure><a href="assets/helicopter-image1.webp"><img src="assets/helicopter-image1.webp" loading="lazy" alt="Figure from the helicopter test stand report"></a><figcaption>Helicopter test stand report</figcaption></figure>
+            </div>
+          </div>
+        </details>
+        <details class="project" id="lego">
+          <summary>
+            <img class="project-image" src="assets/racecar-iso.webp" loading="lazy" alt="Black-and-gold LEGO-style racecar assembly in Fusion">
+            <span class="label">EDSGN 468 · CAD and fabrication</span>
+            <span class="project-title">LEGO-Style Racecar in Fusion</span>
+          </summary>
+          <div class="entry">
+            <p>I assembled the racecar in Fusion and used a cutaway to inspect how the wheel shafts and interlocking pieces sit inside the chassis. The outside view shows the full car, while the section view exposes the joints the bodywork hides.</p>
+            <div class="gallery"><figure><a href="assets/racecar-iso.webp"><img src="assets/racecar-iso.webp" loading="lazy" alt="Final assembly in Fusion"></a><figcaption>Final assembly in Fusion</figcaption></figure><figure><a href="assets/racecar-joints.webp"><img src="assets/racecar-joints.webp" loading="lazy" alt="Assembly with joint markers"></a><figcaption>Assembly with joint markers</figcaption></figure><figure><a href="assets/racecar-top.webp"><img src="assets/racecar-top.webp" loading="lazy" alt="Top view of the body and wheel layout"></a><figcaption>Top view of the body and wheel layout</figcaption></figure><figure><a href="assets/racecar-front.webp"><img src="assets/racecar-front.webp" loading="lazy" alt="Front three-quarter view"></a><figcaption>Front three-quarter view</figcaption></figure><figure><a href="assets/racecar-section-a.webp"><img src="assets/racecar-section-a.webp" loading="lazy" alt="Cross-section through the chassis and mating parts"></a><figcaption>Cross-section through the chassis and mating parts</figcaption></figure><figure><a href="assets/racecar-section-b.webp"><img src="assets/racecar-section-b.webp" loading="lazy" alt="Alternate cross-section through the wheel shaft and body"></a><figcaption>Alternate cross-section through the wheel shaft and body</figcaption></figure></div>
+          </div>
+        </details>
+        <details class="project" id="knight">
+          <summary>
+            <img class="project-image" src="assets/catapult.webp" loading="lazy" alt="A Tabletop Launcher and a Knight to Catch">
+            <span class="label">EDSGN 468 · Team mechanism design</span>
+            <span class="project-title">A Tabletop Launcher and a Knight to Catch</span>
+          </summary>
+          <div class="entry"><p>Our team designed a rubber-band launcher, a hinged castle target, and a trapdoor to catch the knight. I modeled the knight from the shoes up in Fusion’s Freeform workspace. As I worked out the armor and proportions, I had to simplify the shape for printing and coordinate its size with the team designing the capture mechanism.</p><div class="gallery"><figure><a href="assets/catapult.webp"><img src="assets/catapult.webp" loading="lazy" alt="Launcher concept"></a><figcaption>Launcher concept</figcaption></figure><figure><a href="assets/knight.webp"><img src="assets/knight.webp" loading="lazy" alt="Knight capture concept"></a><figcaption>Knight capture concept</figcaption></figure><figure><a href="assets/castle.webp"><img src="assets/castle.webp" loading="lazy" alt="Hinged castle concept"></a><figcaption>Hinged castle concept</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="goodwill">
+          <summary>
+            <img class="project-image" src="assets/goodwill-sketch.png" loading="lazy" alt="Fold-EZ Clothing Rack for Goodwill Keystone">
+            <span class="label">EDSGN 100 · Goodwill Keystone</span>
+            <span class="project-title">Fold-EZ Clothing Rack for Goodwill Keystone</span>
+          </summary>
+          <div class="entry">
+            <p>Goodwill Keystone challenged our EDSGN 100 team to rethink the Z-racks used to handle donated clothing. I designed a rack with a lift-up hanging rod and a hinged lower shelf so the frame could collapse for storage. <strong>Our team selected my Fold-EZ concept after beta testing</strong> and built the final prototype in wood.</p>
+            <p>Feedback on the beta prototype raised two questions I could work with: would the shelf stay open under load, and would a worker be able to lock the rack in place? I added a hinge lock and wheel locks. We kept the removable hooks in the design so workers could change what the rack held.</p>
+            <div class="gallery">
+              <figure><a href="assets/goodwill-sketch.png"><img src="assets/goodwill-sketch.png" loading="lazy" alt="Original sketch showing the folding shelf and lift-up clothes rod"></a><figcaption>My folding-rack concept</figcaption></figure>
+              <figure><a href="assets/goodwill-prototype.webp"><img src="assets/goodwill-prototype.webp" loading="lazy" alt="Wooden Fold-EZ prototype with orange hardware"></a><figcaption>Wooden prototype from the client report</figcaption></figure>
+              <figure><a href="assets/goodwill-folded.webp"><img src="assets/goodwill-folded.webp" loading="lazy" alt="Wooden rack prototype with its sides close together"></a><figcaption>Fold-EZ in its folded position</figcaption></figure>
+              <figure><a href="assets/rack-evaluation-1.webp"><img src="assets/rack-evaluation-1.webp" loading="lazy" alt="Preliminary evaluation criteria"></a><figcaption>Preliminary evaluation criteria</figcaption></figure>
+            </div>
+          </div>
+        </details>
+        <details class="project" id="lamp">
+          <summary>
+            <img class="project-image" src="assets/lamp-build-2.webp" loading="lazy" alt="Completed yin-yang fish LED lamp glowing red">
+            <span class="label">EDSGN 100 · Product design</span>
+            <span class="project-title">Yin-Yang Koi LED Lamp</span>
+          </summary>
+          <div class="entry">
+            <p>I built an LED lamp around a pair of koi. I painted the wood base black and tucked the spare LED strip behind translucent white tape along the edge to spread the light. The wood soaked up the first coats, so I’d seal it before painting if I built another.</p>
+            <div class="gallery"><figure><a href="assets/lamp-build-2.webp"><img src="assets/lamp-build-2.webp" loading="lazy" alt="Finished yin-yang fish lamp illuminated"></a><figcaption>Finished yin-yang fish lamp illuminated</figcaption></figure><figure><a href="assets/lamp-build-1.webp"><img src="assets/lamp-build-1.webp" loading="lazy" alt="LED strip and black-painted wood base"></a><figcaption>LED strip and black-painted wood base</figcaption></figure><figure><a href="assets/lamp-build-3.webp"><img src="assets/lamp-build-3.webp" loading="lazy" alt="Base with side lighting"></a><figcaption>Base with side lighting</figcaption></figure><figure><a href="assets/lamp-build-4.webp"><img src="assets/lamp-build-4.webp" loading="lazy" alt="End view of the lit assembly"></a><figcaption>End view of the lit assembly</figcaption></figure><figure><a href="assets/lamp-motif.png"><img src="assets/lamp-motif.png" loading="lazy" alt="Original paired-fish artwork"></a><figcaption>Original paired-fish artwork</figcaption></figure></div>
+            <p class="source">Build photos and reflection from my Notability Cornerstone project report</p>
+          </div>
+        </details>
+        <details class="project" id="gondola">
+          <summary>
+            <img class="project-image" src="assets/gondola-1.webp" loading="lazy" alt="Photos of the folding seat prototype in a model gondola">
+            <span class="label">EDSGN 100 · Team prototype</span>
+            <span class="project-title">Fold-Up Wheelchair-Assist Chair for a Ski Gondola</span>
+          </summary>
+          <div class="entry">
+            <p>I designed a wheelchair-assist chair for our model ski gondola. The chair folds up so a wheelchair can fit in the space it normally occupies. Our team kept my folding chair for the final prototype and paired it with a teammate’s adjustable seatbelt concept.</p>
+            <div class="gallery"><figure><a href="assets/gondola-design-1.webp"><img src="assets/gondola-design-1.webp" loading="lazy" alt="Accessible seating concept"></a><figcaption>Accessible seating concept</figcaption></figure><figure><a href="assets/gondola-beta-1.webp"><img src="assets/gondola-beta-1.webp" loading="lazy" alt="Folding-seat beta test"></a><figcaption>Folding-seat beta test</figcaption></figure><figure><a href="assets/gondola-1.webp"><img src="assets/gondola-1.webp" loading="lazy" alt="Final prototype and mechanism photos"></a><figcaption>Final prototype and mechanism photos</figcaption></figure></div>
+          </div>
+        </details>
+        <details class="project" id="printed-figure">
+          <summary>
+            <img class="project-image" src="assets/figure-print-2.webp" loading="lazy" alt="Purple figure printed for EDSGN 100">
+            <span class="label">EDSGN 100 · Additive manufacturing</span>
+            <span class="project-title">The Eyes Disappeared in My First Penn State 3D Printing Project</span>
+          </summary>
+          <div class="entry">
+            <p>After I pulled the supports off my first printed figure at Penn State, the eyes were still missing. I’d modeled them inside the head in SolidWorks. I could see what I meant to make in CAD, but the eyes never reached the surface of the part. My next revision would move them to the exterior and check the sliced layers before printing.</p>
+            <div class="gallery"><figure><a href="assets/figure-print-1.webp"><img src="assets/figure-print-1.webp" loading="lazy" alt="Printed parts before assembly"></a><figcaption>Printed parts before assembly</figcaption></figure><figure><a href="assets/figure-print-2.webp"><img src="assets/figure-print-2.webp" loading="lazy" alt="Assembled figure from the print reflection"></a><figcaption>Assembled figure from the print reflection</figcaption></figure></div>
+          </div>
+        </details>
+        <details class="project" id="orbit">
+          <summary>
+            <img class="project-image" src="assets/orbit-image3.webp" loading="lazy" alt="Orbit Propagation With Kepler and MATLAB ode45">
+            <span class="label">AERSP 309 · Team computation</span>
+            <span class="project-title">Orbit Propagation With Kepler and MATLAB ode45</span>
+          </summary>
+          <div class="entry"><p>Our team propagated a satellite’s position and velocity over five orbits using Kepler’s equation and MATLAB’s ode45. At a tolerance of 10⁻² the path still looked like an ellipse, but the trajectory drifted and its energy and angular momentum varied. At 10⁻¹⁰ the paths nearly overlapped, and both quantities stayed essentially constant at the scale of our plots.</p><div class="gallery"><figure><a href="assets/orbit-image1.webp"><img src="assets/orbit-image1.webp" loading="lazy" alt="Position histories"></a><figcaption>Position histories</figcaption></figure><figure><a href="assets/orbit-image3.webp"><img src="assets/orbit-image3.webp" loading="lazy" alt="Orbit comparison"></a><figcaption>Orbit comparison</figcaption></figure><figure><a href="assets/orbit-image4.webp"><img src="assets/orbit-image4.webp" loading="lazy" alt="Energy and angular momentum check"></a><figcaption>Energy and angular momentum check</figcaption></figure></div></div>
+        </details>
+        <details class="project" id="pitch">
+          <summary>
+            <img class="project-image" src="assets/pitch-image2.webp" loading="lazy" alt="Aircraft Pitch Response With Unity Feedback">
+            <span class="label">AERSP 304 · Team computation</span>
+            <span class="project-title">Aircraft Pitch Response With Unity Feedback</span>
+          </summary>
+          <div class="entry"><p>Our team modeled how an elevator input changes aircraft pitch. The open-loop response oscillated because one mode was lightly damped. Unity feedback made the modeled response rise quickly, but it took about 57 seconds to settle and reached only 0.091 rad for a 0.20 rad command. The step response shows why I’d look at both settling time and tracking error before judging a controller.</p><div class="gallery"><figure><a href="assets/pitch-image1.webp"><img src="assets/pitch-image1.webp" loading="lazy" alt="Open-loop pole-zero map"></a><figcaption>Open-loop pole-zero map</figcaption></figure><figure><a href="assets/pitch-image2.webp"><img src="assets/pitch-image2.webp" loading="lazy" alt="Open-loop pitch response"></a><figcaption>Open-loop pitch response</figcaption></figure><figure><a href="assets/pitch-image4.webp"><img src="assets/pitch-image4.webp" loading="lazy" alt="Closed-loop pitch response"></a><figcaption>Closed-loop pitch response</figcaption></figure></div></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="shell work" id="collaboration" aria-labelledby="collaboration-title">
+      <div class="section-heading"><h2 id="collaboration-title">Teamwork &amp; presentations</h2></div>
+      <div class="grid">
+        <article class="case-demo">
+          <p class="label">MOSAIC capstone · Peer feedback</p>
+          <h3>Leading the MOSAIC Design Review</h3>
+          <p>My teammates highlighted how I organized the Systems Requirements Review in Overleaf, divided the workload, and set up meetings with our mentor.</p>
+          <blockquote class="in-context">“Took charge organizing the SRR in Overleaf and did a nice job with the Structures subsystem.”</blockquote>
+          <p class="source">Anonymous MOSAIC peer review</p>
+          <p>Another teammate noted that I sometimes took on more than I needed to. A useful takeaway for me is to assign owners during the meeting and ask for help before the work piles up.</p>
+          <a href="#mosaic">Read the MOSAIC case study</a>
+        </article>
+        <article class="case-demo">
+          <p class="label">Technical and student-facing communication</p>
+          <h3>Design Reviews and Project Presentations</h3>
+          <p><strong>MOSAIC preliminary design review.</strong> The equipment-bay diagram shows how the subsystem layout fits into the frame and gives reviewers a common reference for discussing placement.</p>
+          <p><strong>AIAA October general body meeting.</strong> This deck sample explains how students can become apprentice board members and what they can expect after applying.</p>
+          <div class="gallery">
+            <figure><a href="assets/mosaic-bays.webp"><img src="assets/mosaic-bays.webp" alt="MOSAIC preliminary design review equipment layout" loading="lazy"></a><figcaption>MOSAIC preliminary design review equipment layout</figcaption></figure>
+            <figure><a href="assets/aiaa-apprenticeship.webp"><img src="assets/aiaa-apprenticeship.webp" alt="AIAA October meeting slide on the apprentice program" loading="lazy"></a><figcaption>AIAA October meeting slide on the apprentice program</figcaption></figure>
+          </div>
+        </article>
+        <article class="case-demo peer-reviews" aria-labelledby="peer-review-title">
+          <p class="label">MOSAIC capstone · Three peer evaluations</p>
+          <h3 id="peer-review-title">Feedback and growth</h3>
+          <p>Across three peer reviews, my overall score improved from 96.1 to 99.3 out of 100. Select any report to read the original scores and comments.</p>
+          <div class="gallery peer-review-gallery">
+            <figure>
+              <figcaption><span class="review-number">Peer Review 1</span><strong>96.1</strong><span>/ 100</span></figcaption>
+              <a href="assets/mosaic-peer-review-961.png" aria-label="Enlarge Peer Review 1, total score 96.1 out of 100"><img src="assets/mosaic-peer-review-961.png" alt="Original MOSAIC peer review report, total score 96.1 out of 100, with comments on dependable contributions and sharing responsibilities" width="895" height="1069" loading="lazy"></a>
+            </figure>
+            <figure>
+              <figcaption><span class="review-number">Peer Review 2</span><strong>98.4</strong><span>/ 100</span></figcaption>
+              <a href="assets/mosaic-peer-review-984.png" aria-label="Enlarge Peer Review 2, total score 98.4 out of 100"><img src="assets/mosaic-peer-review-984.png" alt="Original MOSAIC peer review report, total score 98.4 out of 100, with comments on presentations and mentor communication" width="907" height="961" loading="lazy"></a>
+            </figure>
+            <figure>
+              <figcaption><span class="review-number">Peer Review 3</span><strong>99.3</strong><span>/ 100</span></figcaption>
+              <a href="assets/mosaic-peer-review-993.png" aria-label="Enlarge Peer Review 3, total score 99.3 out of 100"><img src="assets/mosaic-peer-review-993.png" alt="Original MOSAIC peer review report, total score 99.3 out of 100, with comments on organizing the SRR and distributing work" width="969" height="1017" loading="lazy"></a>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell ai-section" id="ai" aria-labelledby="ai-title">
+      <div class="section-heading">
+        <h2 id="ai-title">AI &amp; code</h2>
+        <p>How I used AI to help build a mass-properties script and checked its output.</p>
+      </div>
+      <article class="ai-feature">
+        <div>
+          <p class="label">MOSAIC · Python and NumPy</p>
+          <h3>Checking a Spacecraft Layout Change With Python</h3>
+          <p>When the spacecraft layout changed, structures and attitude control needed the same mass properties. The workflow reads the component manifest, calculates center of gravity and inertia, and compares stowed and deployed configurations. I used AI to help turn the calculation into a repeatable script.</p>
+          <details class="prompt"><summary>Example prompt: review a layout change</summary>
+            <p class="source">Illustrative prompt based on the MOSAIC workflow</p>
+            <p>The attitude-control team is about to use these inertia numbers. Compare the old and new MOSAIC mass manifests. First check that both use the same origin and axes. Then give me the three component changes that moved the center of gravity most, with the before and after numbers. Reproduce the biggest shift by hand so I can check it in the review. If a coordinate or mass is missing, flag the row and tell me which result it blocks.</p>
+          </details>
+          <a class="file" href="files/mosaic-mass-properties-excerpt.py.txt">Read the Python excerpt</a>
+        </div>
+        <div class="case-demo">
+          <p class="label">Layout review · Illustrative inputs</p>
+          <label for="layout">Compare the baseline with</label>
+          <select id="layout"><option value="tray">Revised equipment tray</option><option value="battery">Battery moved inboard</option></select>
+          <p class="demo-result">Center-of-gravity shift <output id="center-readout" aria-live="polite">+7.5 mm</output></p>
+          <table class="layout-table">
+            <caption>Positions along one axis, in millimeters</caption>
+            <thead><tr><th scope="col">Component</th><th scope="col">kg</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">CG effect</th></tr></thead>
+            <tbody id="layout-rows"></tbody>
+          </table>
+          <p id="layout-check"></p>
+          <p class="source">Example manifests with fixed total mass. The flight design uses a three-axis mass and inertia calculation.</p>
+        </div>
+      </article>
+      <div class="ai-method">
+        <article><h3>Keep both layouts on the same axes</h3><p>A change in origin can look like a change in center of gravity. The comparison needs the same frame of reference and explicit units before any numbers are useful.</p></article>
+        <article><h3>Checks in the Python code</h3><p>The script checks that the mass-weighted offsets sum to zero about the computed center, that the inertia tensor is symmetric, and that its principal moments are physically consistent.</p></article>
+      </div>
+      <div class="ai-method samples">
+        <article><h3>Aerodynamics post-processing</h3><p>The MATLAB XFOIL import sample locates pressure and polar files, filters blank rows, and plots the chordwise pressure coefficient.</p><a href="files/xfoil-import.m.txt">Read the MATLAB source</a></article>
+        <article><h3>AI-assisted research at NLine</h3><p>I used Python and AI to screen public steam and emissions records for potential turbine sites. I used the market and engineering work together to narrow the design target.</p><a href="#nline">Find the NLine case study</a></article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell masthead"><span>Meer Zinta · Aerospace engineering</span><a href="#top">Back to top</a></footer>
+  <dialog id="image-viewer" aria-label="Project image">
+    <form method="dialog"><button autofocus>Close image</button></form>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <script src="gallery.js" defer></script>
+  <script src="ai-demo.js" defer></script>
+</body>
+</html>
