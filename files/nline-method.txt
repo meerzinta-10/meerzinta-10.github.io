@@ -1,0 +1,8 @@
+NLine Energy internship | Wheel and nozzle angle verification
+Portfolio summary based on Meer Zinta’s project presentation
+
+The task was to compare the wheel and nozzle metal angles in CAD and the calculation workbook. Rounded edges made direct angle measurement ambiguous.
+
+The approach was to approximate the local camber line using profile midpoints, then measure its tangent against a consistent local tangential reference. This made the construction repeatable and exposed which comparisons depended most on how the reference was defined.
+
+The proposed next step was to agree on the CAD revision, measurement section, and reference convention before defining inspection limits. A first-article optical or coordinate measurement could then compare the manufactured profile with nominal CAD.

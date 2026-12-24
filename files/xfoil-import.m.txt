@@ -1,0 +1,78 @@
+clear
+clc
+close all
+
+rootFolder = pwd;
+
+% Subfolders
+datFolder = fullfile(rootFolder, 'data files');
+a1Folder  = fullfile(rootFolder, 'alpha 1 files');
+a6Folder  = fullfile(rootFolder, 'alpha 6 files');
+polFolder = fullfile(rootFolder, 'Pol files');
+
+% Count files
+datFiles = dir(fullfile(datFolder, '*.dat'));
+a1Files  = dir(fullfile(a1Folder, '*.txt'));
+a6Files  = dir(fullfile(a6Folder, '*.txt'));
+polFiles = dir(fullfile(polFolder, '*.pol'));
+
+disp(['DAT files: ', num2str(length(datFiles))])
+disp(['Alpha 1 files: ', num2str(length(a1Files))])
+disp(['Alpha 6 files: ', num2str(length(a6Files))])
+disp(['POL files: ', num2str(length(polFiles))])
+
+
+
+disp(' ')
+disp('Names of the alpha 1 files:')
+disp({a1Files.name}')
+
+sampleCpFile = fullfile(a1Folder, a1Files(1).name);
+
+cpData = readmatrix(sampleCpFile, 'FileType', 'text');
+
+cpData = cpData(~all(isnan(cpData),2), :);
+
+size(cpData)
+
+figure
+plot(cpData(:,1), cpData(:,3), 'LineWidth', 1.5)
+set(gca, 'YDir', 'reverse')
+ylim([-2 1])
+xlabel('x/c')
+ylabel('C_p')
+title(a1Files(1).name, 'Interpreter', 'none')
+grid on
+
+
+disp(' ')
+disp('Names of the POL files:')
+disp({polFiles.name}')
+
+samplePolFile = fullfile(polFolder, polFiles(1).name);
+
+polData = readmatrix(samplePolFile, 'FileType', 'text');
+
+polData = polData(~all(isnan(polData),2), :);
+
+disp(' ')
+disp('Size of the first POL file:')
+disp(size(polData))
+
+disp(' ')
+disp('All rows of the first POL file:')
+disp(polData)
+
+alpha_xfoil = polData(:,1);
+cl_xfoil    = polData(:,2);
+cm_xfoil    = polData(:,5);
+
+disp(' ')
+disp('Alpha values from XFOIL:')
+disp(alpha_xfoil)
+
+disp('CL values from XFOIL:')
+disp(cl_xfoil)
+
+disp('CM values from XFOIL:')
+disp(cm_xfoil)
